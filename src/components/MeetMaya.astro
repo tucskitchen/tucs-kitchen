@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import IgIcon from './IgIcon.astro';
+import { T, img, type Lang } from '../lib';
+import { INSTAGRAM, INSTAGRAM_HANDLE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+---
+<section id="maya"><div class="wrap maya">
+  <div class="mayaPics">
+    <Image class="portrait reveal" src={img('p68.jpg')} alt={t.pAlt} widths={[400, 800, 1100]} quality={85} sizes="(max-width: 699px) 80vw, 40vw" style="width:78%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:50%;border:6px solid var(--bg)" />
+    <figure class="pol reveal" style="right:0;top:0;width:36%;transform:rotate(6deg)"><Image src={img('p52.jpg')} alt="" widths={[300, 600, 900]} quality={85} sizes="20vw" style="aspect-ratio:3/4;object-position:center 15%" /><figcaption>{t.pol1}</figcaption></figure>
+    <figure class="pol reveal" style="left:5%;bottom:48px;width:42%;transform:rotate(-5deg)"><Image src={img('p08.jpg')} alt="" widths={[300, 600, 900]} quality={85} sizes="22vw" /><figcaption>{t.pol2}</figcaption></figure>
+    <figure class="pol reveal" style="right:8%;bottom:48px;width:36%;transform:rotate(3deg)"><Image src={img('p09.jpg')} alt="" widths={[300, 600, 900]} quality={85} sizes="20vw" style="object-position:center 25%" /><figcaption>{t.pol3}</figcaption></figure>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:22px" class="reveal">
+    <p class="ey" style="font-size:15px">{t.mayaK}</p>
+    <blockquote style="margin:0;font:400 clamp(32px,3.8vw,52px)/1.1 'DM Serif Display',serif">{t.mayaQ}</blockquote>
+    <p style="margin:0;font:18px/1.65 Outfit,sans-serif;color:#3b3632">{t.mayaP}</p>
+    <a class="btn dark" href={INSTAGRAM} target="_blank" rel="noopener" style="align-self:flex-start"><IgIcon />{INSTAGRAM_HANDLE}</a>
+  </div>
+</div></section>

@@ -1,0 +1,13 @@
+---
+import { T, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+---
+<section id="faq" class="faq">
+  <h2 class="h2 reveal" style="margin-bottom:24px">{t.faqH}</h2>
+  <div id="faqList">
+    {t.faq.map(([q, a]: [string, string]) => (
+      <details><summary>{q}</summary><div class="ans"><p>{a}</p></div></details>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,655 @@
+{
+ "T": {
+  "en": {
+   "cta": "Chat with the chef",
+   "kicker": "Caterer & private chef in Montréal",
+   "h1a": "Elevated",
+   "h1b": "comfort",
+   "h1c": "food.",
+   "sub": "Maya cooks the food you crave, then dresses it up for the occasion: dinner parties, office spreads and whole chalet weekends across Montréal.",
+   "chips": [
+    "Custom menus",
+    "Dietary needs planned in",
+    "Montréal & surrounding areas"
+   ],
+   "menuK": "Services",
+   "menuH": "The menu",
+   "menuS": "Four ways to eat with Maya. Nothing comes off the shelf: every menu is written for your table.",
+   "dishes": "A few past favourites",
+   "custom": "Just a taste of what she’s made. Your menu is built from scratch around your event.",
+   "tabK": "Recent tables",
+   "tabH": "From city dinners to chalet weeks.",
+   "t1": "Wedding celebration",
+   "t1s": "21 guests · grazing table and desserts",
+   "t2": "Chalet week",
+   "t2s": "Cooked on site, every meal",
+   "t3": "Team dinner",
+   "t3s": "Family-style spread for the team",
+   "mayaK": "Hi, I’m Maya",
+   "mayaQ": "“I cook elevated comfort food: the dishes you crave, made with care.”",
+   "mayaP": "Every menu starts with a conversation about your guests and the occasion. I cook across Montréal and nearby, and Remy, my little chef, comes to almost every event.",
+   "howH": "How it works",
+   "s1": "Share the details",
+   "s1p": "Date, guests, the vibe and anything off the table.",
+   "s2": "Shape the menu together",
+   "s2p": "Maya drafts a custom menu and fine-tunes it with you.",
+   "s3": "Pull up a chair",
+   "s3p": "She cooks and serves. You get to be a guest.",
+   "galK": "Gallery",
+   "galH": "See what’s cooking",
+   "cats": [
+    [
+     "all",
+     "All"
+    ],
+    [
+     "start",
+     "Starters"
+    ],
+    [
+     "main",
+     "Mains"
+    ],
+    [
+     "dessert",
+     "Desserts"
+    ],
+    [
+     "spread",
+     "Spreads & tables"
+    ]
+   ],
+   "igH": "Fresh on Instagram",
+   "faqH": "Good to know",
+   "faq": [
+    [
+     "What areas do you serve?",
+     "Montréal and the surrounding areas, including chalet stays outside the city."
+    ],
+    [
+     "How far ahead should I book?",
+     "Reach out as soon as you have a date, especially for weekends and holidays."
+    ],
+    [
+     "Can you work around allergies and diets?",
+     "Yes. Every menu is custom, so dietary needs are planned in from the first conversation."
+    ],
+    [
+     "How does pricing work?",
+     "Every menu is custom, so pricing depends on your guest count, menu and service. Send the details and Maya will put together a proposal."
+    ]
+   ],
+   "formH": "Hungry yet?",
+   "formP": "Tell Maya about your table. It goes straight to her inbox.",
+   "opts": [
+    "Private gathering",
+    "Corporate catering",
+    "Private chef",
+    "Weekly meal prep",
+    "Something else"
+   ],
+   "send": "Send to Maya",
+   "thx": "Thanks! Maya will be in touch soon.",
+   "foot": "Caterer & private chef · Montréal, Québec",
+   "follow": "Follow Maya on Instagram",
+   "more": "See more",
+   "less": "See less",
+   "nav0": "The menu",
+   "nav1": "Meet Maya",
+   "nav2": "Gallery",
+   "nav3": "FAQ",
+   "nav4": "Contact",
+   "f0": "What are we cooking?",
+   "f1": "Name",
+   "f2": "Email",
+   "f3": "Preferred date",
+   "f4": "Approximate number of guests",
+   "f5": "Tell her everything",
+   "ph0": "Your name",
+   "ph1": "you@email.com",
+   "ph2": "The occasion, the vibe, dietary needs…",
+   "hero": "Roasted tomato rigatoni, garlic-herb panko & garlic confit",
+   "heroAlt": "Rigatoni in roasted tomato sauce with garlic-herb panko, roasted cherry tomatoes and garlic confit",
+   "sticker": "Made in<br>Montréal",
+   "ticker": "Elevated comfort food ✦ Private dinners ✦ Corporate tables ✦ Chalet weekends ✦ Weekly meal prep ✦ Montréal ✦ ",
+   "pol1": "Maya & Remy",
+   "pol2": "Prep day",
+   "pol3": "At the party",
+   "title": "Tuc’s Kitchen by Maya | Caterer & private chef in Montréal",
+   "desc": "Elevated comfort food for dinner parties, corporate catering, private chef experiences and weekly meal prep in Montréal and surrounding areas.",
+   "langLabel": "Language",
+   "menuLabel": "Menu",
+   "sending": "Sending…",
+   "err": "Something went wrong. Please try again or message Maya on Instagram.",
+   "req": "Please fill in every field, with a valid email address.",
+   "igAlt": "Recent dish from Instagram",
+   "skip": "Skip to content",
+   "pAlt": "Portrait of Maya"
+  },
+  "fr": {
+   "cta": "Jaser avec la chef",
+   "kicker": "Traiteur et chef à domicile à Montréal",
+   "h1a": "Une cuisine",
+   "h1b": "réconfortante",
+   "h1c": "et raffinée.",
+   "sub": "Maya cuisine les plats qu’on aime, puis les habille pour l’occasion : soupers, buffets de bureau et fins de semaine complètes au chalet, partout à Montréal.",
+   "chips": [
+    "Menus sur mesure",
+    "Besoins alimentaires prévus",
+    "Montréal et ses environs"
+   ],
+   "menuK": "Services",
+   "menuH": "Le menu",
+   "menuS": "Quatre façons de manger avec Maya. Rien de tout fait : chaque menu est écrit pour votre table.",
+   "dishes": "Quelques coups de cœur",
+   "custom": "Un simple aperçu de ce qu’elle a déjà cuisiné. Votre menu est créé sur mesure pour votre événement.",
+   "tabK": "Tables récentes",
+   "tabH": "Des soupers en ville aux semaines au chalet.",
+   "t1": "Célébration de mariage",
+   "t1s": "21 invités · table de partage et desserts",
+   "t2": "Semaine au chalet",
+   "t2s": "Tous les repas cuisinés sur place",
+   "t3": "Souper d’équipe",
+   "t3s": "Service à la familiale pour l’équipe",
+   "mayaK": "Salut, c’est Maya!",
+   "mayaQ": "« Je fais de la cuisine réconfortante, mais raffinée : les plats qu’on aime, préparés avec soin. »",
+   "mayaP": "Chaque menu commence par une conversation sur vos invités et l’occasion. Je cuisine à Montréal et dans les environs, et Remy, mon petit chef, m’accompagne à presque tous les événements.",
+   "howH": "Comment ça marche",
+   "s1": "Parlez-nous de votre événement",
+   "s1p": "La date, les invités, l’ambiance et ce qu’il faut éviter.",
+   "s2": "Créez le menu ensemble",
+   "s2p": "Maya propose un menu sur mesure et l’ajuste avec vous.",
+   "s3": "Passez à table",
+   "s3p": "Elle cuisine et sert. Vous profitez de la soirée.",
+   "galK": "Galerie",
+   "galH": "Ça mijote",
+   "cats": [
+    [
+     "all",
+     "Tout"
+    ],
+    [
+     "start",
+     "Entrées"
+    ],
+    [
+     "main",
+     "Plats principaux"
+    ],
+    [
+     "dessert",
+     "Desserts"
+    ],
+    [
+     "spread",
+     "Buffets et tables"
+    ]
+   ],
+   "igH": "Tout frais sur Instagram",
+   "faqH": "Bon à savoir",
+   "faq": [
+    [
+     "Quels secteurs desservez-vous?",
+     "Montréal et les environs, y compris les séjours en chalet à l’extérieur de la ville."
+    ],
+    [
+     "Combien de temps à l’avance faut-il réserver?",
+     "Écrivez dès que vous avez une date, surtout pour les fins de semaine et les fêtes."
+    ],
+    [
+     "Pouvez-vous tenir compte des allergies et des régimes?",
+     "Oui. Chaque menu est sur mesure, alors les besoins alimentaires sont prévus dès la première conversation."
+    ],
+    [
+     "Comment fonctionne le prix?",
+     "Chaque menu est sur mesure : le prix dépend du nombre d’invités, du menu et du service. Envoyez les détails et Maya préparera une proposition."
+    ]
+   ],
+   "formH": "Vous avez faim?",
+   "formP": "Parlez de votre table à Maya. Votre message va directement dans sa boîte courriel.",
+   "opts": [
+    "Réception privée",
+    "Traiteur corporatif",
+    "Chef à domicile",
+    "Préparation de repas",
+    "Autre chose"
+   ],
+   "send": "Envoyer à Maya",
+   "thx": "Merci! Maya vous répondra bientôt.",
+   "foot": "Traiteur et chef à domicile · Montréal, Québec",
+   "follow": "Suivez Maya sur Instagram",
+   "more": "Voir plus",
+   "less": "Voir moins",
+   "nav0": "Le menu",
+   "nav1": "Maya",
+   "nav2": "Galerie",
+   "nav3": "FAQ",
+   "nav4": "Contact",
+   "f0": "Qu’est-ce qu’on cuisine?",
+   "f1": "Nom",
+   "f2": "Courriel",
+   "f3": "Date souhaitée",
+   "f4": "Nombre approximatif d’invités",
+   "f5": "Racontez-lui tout",
+   "ph0": "Votre nom",
+   "ph1": "vous@courriel.com",
+   "ph2": "L’occasion, l’ambiance, les besoins alimentaires…",
+   "hero": "Rigatoni à la tomate rôtie, chapelure à l’ail et aux herbes, confit d’ail",
+   "heroAlt": "Rigatoni à la sauce tomate rôtie, chapelure à l’ail et aux herbes, tomates cerises rôties et confit d’ail",
+   "sticker": "Fait à<br>Montréal",
+   "ticker": "Cuisine réconfortante et raffinée ✦ Soupers privés ✦ Tables corporatives ✦ Fins de semaine au chalet ✦ Repas de la semaine ✦ Montréal ✦ ",
+   "pol1": "Maya et Remy",
+   "pol2": "Jour de préparation",
+   "pol3": "À la fête",
+   "title": "Tuc’s Kitchen par Maya | Traiteur et chef à domicile à Montréal",
+   "desc": "Une cuisine réconfortante et raffinée pour vos soupers, événements corporatifs, soirées avec chef à domicile et repas de la semaine à Montréal et dans les environs.",
+   "langLabel": "Langue",
+   "menuLabel": "Menu",
+   "sending": "Envoi…",
+   "err": "Un problème est survenu. Réessayez ou écrivez à Maya sur Instagram.",
+   "req": "Veuillez remplir tous les champs, avec une adresse courriel valide.",
+   "igAlt": "Plat récent sur Instagram",
+   "skip": "Aller au contenu",
+   "pAlt": "Portrait de Maya"
+  }
+ },
+ "SVS": [
+  {
+   "p": [
+    {
+     "src": "p83.jpg",
+     "en": "Candlelit dessert table",
+     "fr": "Table de desserts"
+    },
+    {
+     "src": "p84.jpg",
+     "en": "Dumplings with chili and scallions",
+     "fr": "Dumplings, piment et oignon vert"
+    },
+    {
+     "src": "p86.jpg",
+     "en": "Beef Wellington",
+     "fr": "Bœuf Wellington"
+    },
+    {
+     "src": "p85.jpg",
+     "en": "Pavlova with mango and berries",
+     "fr": "Pavlova, mangue et petits fruits"
+    }
+   ],
+   "en": {
+    "title": "Private gatherings",
+    "blurb": "Dinner parties, birthdays, weddings and family celebrations. Grazing tables, shared plates and a dessert people talk about after.",
+    "menu": [
+     "Candlelit dessert table",
+     "Dumplings with chili and scallions",
+     "Beef Wellington",
+     "Pavlova with mango and berries"
+    ],
+    "ask": "Ask about a private gathering"
+   },
+   "fr": {
+    "title": "Réceptions privées",
+    "blurb": "Soupers, anniversaires, mariages et fêtes de famille. Tables de partage, plats à partager et un dessert dont on parle longtemps.",
+    "menu": [
+     "Table de desserts",
+     "Dumplings, piment et oignon vert",
+     "Bœuf Wellington",
+     "Pavlova, mangue et petits fruits"
+    ],
+    "ask": "Demander une réception privée"
+   }
+  },
+  {
+   "p": [
+    {
+     "src": "p73.jpg",
+     "en": "Charcuterie boards",
+     "fr": "Planches de charcuterie"
+    },
+    {
+     "src": "p44.jpg",
+     "en": "Chicken cutlets",
+     "fr": "Escalopes de poulet"
+    },
+    {
+     "src": "p87.jpg",
+     "en": "Steak and shrimp taco bar",
+     "fr": "Bar à tacos bœuf et crevettes"
+    },
+    {
+     "src": "p82.jpg",
+     "en": "Farewell dinner",
+     "fr": "Souper d’adieu"
+    }
+   ],
+   "en": {
+    "title": "Corporate catering",
+    "blurb": "Team lunches, meetings and office parties. Generous spreads served family style, planned around dietary needs.",
+    "menu": [
+     "Charcuterie boards",
+     "Chicken cutlets with lemon",
+     "Steak and shrimp taco bar",
+     "Rigatoni and big salads"
+    ],
+    "ask": "Ask about corporate catering"
+   },
+   "fr": {
+    "title": "Traiteur corporatif",
+    "blurb": "Dîners d’équipe, réunions et fêtes de bureau. Des buffets généreux servis à la familiale, pensés selon les besoins alimentaires.",
+    "menu": [
+     "Planches de charcuterie",
+     "Escalopes de poulet au citron",
+     "Bar à tacos bœuf et crevettes",
+     "Rigatoni et grandes salades"
+    ],
+    "ask": "Demander un service corporatif"
+   }
+  },
+  {
+   "p": [
+    {
+     "src": "p88.jpg",
+     "en": "Blue corn tacos",
+     "fr": "Tacos au maïs bleu"
+    },
+    {
+     "src": "p66.jpg",
+     "en": "Asparagus and ricotta tart",
+     "fr": "Tarte asperges et ricotta"
+    },
+    {
+     "src": "p89.jpg",
+     "en": "Kale and roasted broccoli",
+     "fr": "Chou frisé et brocoli rôti"
+    },
+    {
+     "src": "p24.jpg",
+     "en": "Coconut key lime cheesecake",
+     "fr": "Gâteau au fromage coco et lime"
+    }
+   ],
+   "en": {
+    "title": "Private chef",
+    "blurb": "A special evening at home or a full chalet weekend, cooked on site from the first coffee to the last dessert.",
+    "menu": [
+     "Blue corn tacos",
+     "Asparagus and ricotta tart",
+     "Kale and roasted broccoli",
+     "Coconut key lime cheesecake"
+    ],
+    "ask": "Ask about a private chef"
+   },
+   "fr": {
+    "title": "Chef à domicile",
+    "blurb": "Une soirée spéciale à la maison ou une fin de semaine complète au chalet, cuisiné sur place du premier café au dernier dessert.",
+    "menu": [
+     "Tacos au maïs bleu",
+     "Tarte asperges et ricotta",
+     "Chou frisé et brocoli rôti",
+     "Gâteau au fromage coco et lime"
+    ],
+    "ask": "Demander une chef à domicile"
+   }
+  },
+  {
+   "p": [
+    {
+     "src": "p90.jpg",
+     "en": "Beef stew on mash",
+     "fr": "Ragoût de bœuf sur purée"
+    },
+    {
+     "src": "p91.jpg",
+     "en": "Spinach and strawberry salad",
+     "fr": "Salade épinards et fraises"
+    },
+    {
+     "src": "p92.jpg",
+     "en": "Bacon and leek quiche",
+     "fr": "Quiche bacon et poireaux"
+    },
+    {
+     "src": "p18.jpg",
+     "en": "Roast chicken with figs",
+     "fr": "Poulet rôti aux figues"
+    }
+   ],
+   "en": {
+    "title": "Weekly meal prep",
+    "blurb": "Customized meals for busy weeks, planned around your tastes and dietary preferences.",
+    "menu": [
+     "Beef stew on mash",
+     "Spinach and strawberry salad",
+     "Bacon and leek quiche",
+     "Roast chicken with figs"
+    ],
+    "ask": "Ask about meal prep"
+   },
+   "fr": {
+    "title": "Préparation de repas",
+    "blurb": "Des repas personnalisés pour les semaines chargées, selon vos goûts et vos préférences alimentaires.",
+    "menu": [
+     "Ragoût de bœuf sur purée",
+     "Salade épinards et fraises",
+     "Quiche bacon et poireaux",
+     "Poulet rôti aux figues"
+    ],
+    "ask": "Demander la préparation de repas"
+   }
+  }
+ ],
+ "GAL": [
+  {
+   "src": "p76.jpg",
+   "cat": "main",
+   "en": "Roast chicken with figs and mash",
+   "fr": "Poulet rôti, figues et purée"
+  },
+  {
+   "src": "p44.jpg",
+   "cat": "main",
+   "en": "Chicken cutlets",
+   "fr": "Escalopes de poulet"
+  },
+  {
+   "src": "p88.jpg",
+   "cat": "main",
+   "en": "Blue corn tacos",
+   "fr": "Tacos au maïs bleu"
+  },
+  {
+   "src": "p79.jpg",
+   "cat": "main",
+   "en": "Seafood paella",
+   "fr": "Paella aux fruits de mer"
+  },
+  {
+   "src": "p81.jpg",
+   "cat": "main",
+   "en": "Lasagnas",
+   "fr": "Lasagnes"
+  },
+  {
+   "src": "p93.jpg",
+   "cat": "dessert",
+   "en": "Hummingbird cake",
+   "fr": "Gâteau colibri"
+  },
+  {
+   "src": "p94.jpg",
+   "cat": "main",
+   "en": "Pork tenderloin",
+   "fr": "Filet de porc"
+  },
+  {
+   "src": "p26.jpg",
+   "cat": "main",
+   "en": "Beef stew",
+   "fr": "Ragoût de bœuf"
+  },
+  {
+   "src": "p95.jpg",
+   "cat": "main",
+   "en": "Scallops on risotto",
+   "fr": "Pétoncles sur risotto"
+  },
+  {
+   "src": "p96.jpg",
+   "cat": "dessert",
+   "en": "Lattice apple pie",
+   "fr": "Tarte aux pommes en treillis"
+  },
+  {
+   "src": "p97.jpg",
+   "cat": "dessert",
+   "en": "Cinnamon sugar donuts",
+   "fr": "Beignes cannelle et sucre"
+  },
+  {
+   "src": "p98.jpg",
+   "cat": "dessert",
+   "en": "Candied lemon cake",
+   "fr": "Gâteau aux citrons confits"
+  },
+  {
+   "src": "p99.jpg",
+   "cat": "main",
+   "en": "Rigatoni with blistered tomatoes",
+   "fr": "Rigatoni aux tomates éclatées"
+  },
+  {
+   "src": "p73.jpg",
+   "cat": "spread",
+   "en": "Charcuterie boards",
+   "fr": "Planches de charcuterie"
+  },
+  {
+   "src": "p102.jpg",
+   "cat": "start",
+   "en": "Crispy rice with spicy salmon",
+   "fr": "Riz croustillant au saumon épicé"
+  },
+  {
+   "src": "p100.jpg",
+   "cat": "start",
+   "en": "Peach prosciutto salad",
+   "fr": "Salade pêches et prosciutto"
+  },
+  {
+   "src": "p51.jpg",
+   "cat": "start",
+   "en": "Arugula and parmesan",
+   "fr": "Roquette et parmesan"
+  },
+  {
+   "src": "p75.jpg",
+   "cat": "spread",
+   "en": "Charcuterie on the live-edge table",
+   "fr": "Charcuterie sur table en bois brut"
+  },
+  {
+   "src": "p60.jpg",
+   "cat": "start",
+   "en": "Heirloom caprese",
+   "fr": "Caprese aux tomates ancestrales"
+  },
+  {
+   "src": "p74.jpg",
+   "cat": "dessert",
+   "en": "Coconut key lime cheesecake",
+   "fr": "Gâteau au fromage coco et lime"
+  },
+  {
+   "src": "p101.jpg",
+   "cat": "dessert",
+   "en": "Strawberry shortcake",
+   "fr": "Shortcake aux fraises"
+  },
+  {
+   "src": "p83.jpg",
+   "cat": "spread",
+   "en": "Candlelit dessert table",
+   "fr": "Table de desserts"
+  },
+  {
+   "src": "p72.jpg",
+   "cat": "spread",
+   "en": "Grazing table with bread and brie",
+   "fr": "Table de partage, pains et brie"
+  },
+  {
+   "src": "p84.jpg",
+   "cat": "start",
+   "en": "Dumplings with chili and scallions",
+   "fr": "Dumplings, piment et oignon vert"
+  },
+  {
+   "src": "p86.jpg",
+   "cat": "main",
+   "en": "Beef Wellington",
+   "fr": "Bœuf Wellington"
+  },
+  {
+   "src": "p85.jpg",
+   "cat": "dessert",
+   "en": "Pavlova with mango and berries",
+   "fr": "Pavlova, mangue et petits fruits"
+  },
+  {
+   "src": "p87.jpg",
+   "cat": "spread",
+   "en": "Steak and shrimp taco bar",
+   "fr": "Bar à tacos bœuf et crevettes"
+  },
+  {
+   "src": "p82.jpg",
+   "cat": "spread",
+   "en": "Farewell dinner",
+   "fr": "Souper d’adieu"
+  },
+  {
+   "src": "p66.jpg",
+   "cat": "start",
+   "en": "Asparagus and ricotta tart",
+   "fr": "Tarte asperges et ricotta"
+  },
+  {
+   "src": "p89.jpg",
+   "cat": "start",
+   "en": "Kale and roasted broccoli",
+   "fr": "Chou frisé et brocoli rôti"
+  },
+  {
+   "src": "p90.jpg",
+   "cat": "main",
+   "en": "Beef stew on mash",
+   "fr": "Ragoût de bœuf sur purée"
+  },
+  {
+   "src": "p91.jpg",
+   "cat": "start",
+   "en": "Spinach and strawberry salad",
+   "fr": "Salade épinards et fraises"
+  },
+  {
+   "src": "p92.jpg",
+   "cat": "main",
+   "en": "Bacon and leek quiche",
+   "fr": "Quiche bacon et poireaux"
+  }
+ ],
+ "TABLES": [
+  "p77.jpg",
+  "p78.jpg",
+  "p80.jpg"
+ ],
+ "IG": [
+  "p99.jpg",
+  "p58.jpg",
+  "p101.jpg",
+  "p94.jpg",
+  "p60.jpg",
+  "p17.jpg"
+ ]
+}

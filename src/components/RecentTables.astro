@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { T, TABLES, img, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const cards = [[t.t1, t.t1s, -1.5], [t.t2, t.t2s, 1.2], [t.t3, t.t3s, -0.8]];
+---
+<section style="background:#fff;border-block:2px solid var(--ink)"><div class="wrap" style="padding-block:80px">
+  <div class="reveal"><p class="ey">{t.tabK}</p><h2 class="h2">{t.tabH}</h2></div>
+  <div class="tables">
+    {cards.map(([h, p, r], i) => (
+      <figure class="pol reveal" style={`transform:rotate(${r}deg)`}>
+        <Image src={img(TABLES[i])} alt="" widths={[480, 900, 1100]} quality={85} sizes="(max-width: 699px) 92vw, 33vw" />
+        <h3>{h}</h3><p>{p}</p>
+      </figure>
+    ))}
+  </div>
+</div></section>

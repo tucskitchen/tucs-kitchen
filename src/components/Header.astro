@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { T, img, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+---
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="#top"><Image src={img('logo.png')} alt="Tuc’s Kitchen logo" width={112} height={112} loading="eager" /><span>Tuc’s Kitchen</span></a>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label={t.menuLabel}>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="links" id="links">
+    <a href="#menu">{t.nav0}</a><a href="#maya">{t.nav1}</a><a href="#gallery">{t.nav2}</a><a href="#faq">{t.nav3}</a><a href="#inquire">{t.nav4}</a>
+  </div>
+  <div class="lang" role="group" aria-label={t.langLabel}>
+    <a href="/" hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined} data-lang="en">EN</a>
+    <a href="/fr/" hreflang="fr" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined} data-lang="fr">FR</a>
+  </div>
+  <a class="btn peach cta" href="#inquire" style="min-height:46px">{t.cta}</a>
+</nav></header>

@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { T, SVS, img, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const tilt = [-2.5, 2, -1.2, 2.8];
+---
+<section id="menu" class="wrap" style="padding-block:88px">
+  <div style="text-align:center" class="reveal">
+    <p class="ey">{t.menuK}</p>
+    <h2 class="h2" style="font-size:clamp(58px,8vw,112px)">{t.menuH}</h2>
+    <p style="margin:12px auto 0;font:17px/1.6 Outfit,sans-serif;color:var(--soft);max-width:52ch">{t.menuS}</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label={t.menuK} id="tabs">
+    {SVS.map((s, i) => (
+      <button class="tab" role="tab" id={`tab-${i}`} aria-controls={`svc-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>0{i + 1}</span>{s[lang].title}</button>
+    ))}
+  </div>
+  {SVS.map((s, i) => (
+    <div class="svc" id={`svc-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+      <div class="svcPics">
+        {s.p.map((p: any, j: number) => (
+          <figure class="pol" style={`transform:rotate(${tilt[j]}deg)`}>
+            <Image src={img(p.src)} alt={p[lang]} widths={[400, 700, 1100]} quality={85} sizes="(max-width: 699px) 44vw, (max-width: 1023px) 22vw, 300px" />
+            <figcaption>{p[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-size:clamp(42px,4.6vw,62px)">{s[lang].title}</h3>
+        <p style="margin:0;font:17px/1.65 Outfit,sans-serif;color:var(--soft);max-width:48ch">{s[lang].blurb}</p>
+        <div class="dish">
+          <p style="margin:0 0 6px;font:600 13px Outfit,sans-serif;color:var(--red)">{t.dishes}</p>
+          <ul style="margin:0;padding:0">{s[lang].menu.map((m: string) => <li>{m}</li>)}</ul>
+          <p style="margin:8px 0 0;font:13px Outfit,sans-serif;color:var(--mute)">{t.custom}</p>
+        </div>
+        <a class="btn dark" href="#inquire" data-service={i} style="align-self:flex-start">{s[lang].ask} →</a>
+      </div>
+    </div>
+  ))}
+</section>

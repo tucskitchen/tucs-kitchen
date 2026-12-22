@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { T, GAL, img, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const count = (k: string) => (k === 'all' ? GAL.length : GAL.filter((g) => g.cat === k).length);
+---
+<section id="gallery" class="wrap" style="padding-block:88px" data-more={t.more} data-less={t.less}>
+  <div class="reveal"><p class="ey">{t.galK}</p><h2 class="h2" style="font-size:clamp(54px,7vw,100px)">{t.galH}</h2></div>
+  <div class="cats" role="group" aria-label={t.galK} id="cats">
+    {t.cats.map(([k, l]: [string, string]) => (
+      <button class="cat" aria-pressed={k === 'all' ? 'true' : 'false'} data-k={k}>{l} <small>{count(k)}</small></button>
+    ))}
+  </div>
+  <div class="gal" id="gal">
+    {GAL.map((g, i) => (
+      <figure class="pol" data-cat={g.cat} hidden={i >= 8}>
+        <Image src={img(g.src)} alt={g[lang]} widths={[400, 700, 1100]} quality={85} sizes="(max-width: 699px) 46vw, (max-width: 1023px) 23vw, 300px" />
+        <figcaption>{g[lang]}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div style="display:flex;justify-content:center;margin-top:36px"><button class="btn dark" id="more">{t.more}</button></div>
+</section>

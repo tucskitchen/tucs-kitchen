@@ -1,0 +1,20 @@
+---
+// Not shown on the site right now (removed at Nadia's request).
+// To bring it back: add <InstagramFeed lang={lang} /> in src/components/Page.astro,
+// and replace the grid below with the Behold widget code once Maya's Instagram is a Business/Creator account.
+import { Image } from 'astro:assets';
+import IgIcon from './IgIcon.astro';
+import { T, IG, img, type Lang } from '../lib';
+import { INSTAGRAM, INSTAGRAM_HANDLE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+---
+<section style="background:#fff;border-block:2px solid var(--ink)"><div class="wrap" style="padding-block:64px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px">
+    <h2 class="h2" style="font-size:clamp(38px,4.6vw,60px)">{t.igH}</h2>
+    <a class="btn dark" href={INSTAGRAM} target="_blank" rel="noopener"><IgIcon />{INSTAGRAM_HANDLE}</a>
+  </div>
+  <div class="ig">
+    {IG.map((s) => <a href={INSTAGRAM} target="_blank" rel="noopener"><Image src={img(s)} alt={t.igAlt} widths={[300, 600]} quality={85} sizes="16vw" /></a>)}
+  </div>
+</div></section>

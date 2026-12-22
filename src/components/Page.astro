@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import RecentTables from './RecentTables.astro';
+import MeetMaya from './MeetMaya.astro';
+import HowItWorks from './HowItWorks.astro';
+import Gallery from './Gallery.astro';
+import Faq from './Faq.astro';
+import Inquire from './Inquire.astro';
+import type { Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Services lang={lang} />
+    <RecentTables lang={lang} />
+    <MeetMaya lang={lang} />
+    <HowItWorks lang={lang} />
+    <Gallery lang={lang} />
+    <Faq lang={lang} />
+    <Inquire lang={lang} />
+  </main>
+</Base>

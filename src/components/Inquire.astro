@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import IgIcon from './IgIcon.astro';
+import { T, img, type Lang } from '../lib';
+import { FORM_ENDPOINT, INSTAGRAM } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+---
+<section id="inquire" class="dark"><div class="wrap grid">
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <h2 style="font-size:clamp(54px,7vw,96px)">{t.formH}</h2>
+    <p style="margin:0;font:18px/1.6 Outfit,sans-serif;color:#ddd6cf;max-width:40ch">{t.formP}</p>
+    <div id="thanks" hidden role="status"><p style="margin:0;font:400 26px 'DM Serif Display',serif">{t.thx}</p></div>
+  </div>
+  <form id="form" action={FORM_ENDPOINT || undefined} method="POST" novalidate data-endpoint={FORM_ENDPOINT} data-req={t.req} data-err={t.err} data-sending={t.sending} data-send={t.send}>
+    <input type="hidden" name="_subject" value={lang === 'fr' ? 'Nouvelle demande – site Tuc’s Kitchen' : 'New inquiry – Tuc’s Kitchen website'}>
+    <input type="hidden" name="language" value={lang === 'fr' ? 'Français' : 'English'}>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <label class="full"><span>{t.f0}</span><select id="fService" name="service" required>{t.opts.map((o: string) => <option>{o}</option>)}</select></label>
+    <label><span>{t.f1}</span><input id="fName" name="name" autocomplete="name" placeholder={t.ph0} required></label>
+    <label><span>{t.f2}</span><input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder={t.ph1} required></label>
+    <label><span>{t.f3}</span><input id="fDate" name="date" type="date" required></label>
+    <label><span>{t.f4}</span><input id="fGuests" name="guests" type="number" min="1" placeholder="12" required></label>
+    <label class="full"><span>{t.f5}</span><textarea id="fDetails" name="details" rows="4" placeholder={t.ph2} required></textarea></label>
+    <p id="formMsg" class="full" role="alert" style="margin:0;color:var(--peach);min-height:1em"></p>
+    <div class="full"><button class="btn peach" type="submit" id="send" style="border-color:var(--peach)">{t.send}</button></div>
+  </form>
+</div>
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="padding-block:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
+  <div style="display:flex;align-items:center;gap:12px"><Image src={img('logo.png')} alt="" width={88} height={88} style="width:44px;height:44px;border-radius:50%;background:#fff" /><span style="font:400 20px 'DM Serif Display',serif">Tuc’s Kitchen</span></div>
+  <a href={INSTAGRAM} target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--peach);font-weight:600;text-decoration:none;min-height:44px"><IgIcon /><span>{t.follow}</span></a>
+</div></footer>
+</section>

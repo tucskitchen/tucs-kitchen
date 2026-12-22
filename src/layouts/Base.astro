@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import { T, type Lang } from '../lib';
+import logo from '../assets/img/hero.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const site = Astro.site;
+const abs = (p: string) => (site ? new URL(p, site).href : p);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.desc}>
+<link rel="canonical" href={abs(lang === 'fr' ? '/fr/' : '/')}>
+<link rel="alternate" hreflang="en" href={abs('/')}>
+<link rel="alternate" hreflang="fr-CA" href={abs('/fr/')}>
+<link rel="alternate" hreflang="x-default" href={abs('/')}>
+<meta property="og:title" content={t.title}>
+<meta property="og:description" content={t.desc}>
+<meta property="og:image" content={abs(logo.src)}>
+<meta property="og:locale" content={lang === 'fr' ? 'fr_CA' : 'en_CA'}>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+<slot />
+<script src="../scripts/site.ts"></script>
+</body>
+</html>
