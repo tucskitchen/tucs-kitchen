@@ -11,7 +11,7 @@ The bilingual website for Tuc's Kitchen (Montréal caterer & private chef), buil
 |---|---|
 | All text, in English and French (services, dishes, FAQ, form labels…) | `src/data/content.json` |
 | Photos | `src/assets/img/` |
-| Form delivery (Formspree) and Instagram links | `src/config.ts` |
+| Form delivery (Web3Forms) and Instagram links | `src/config.ts` |
 | Colours, fonts, layout | `src/styles/global.css` |
 | Page sections | `src/components/` (Header, Hero, Services, RecentTables, MeetMaya, HowItWorks, Gallery, Faq, Inquire) |
 
@@ -44,36 +44,35 @@ Then open http://localhost:4321.
    git push -u origin main
    ```
 
-## 2. Connect it to Cloudflare Pages
+## 2. Cloudflare hosting (done)
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create**, choose **Pages**, then **Connect to Git** and pick the repository.
-2. Build settings:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-3. Save and deploy. You'll get a free `*.pages.dev` address to check the site.
+The site runs as a Cloudflare Worker named **tucs-kitchen**, connected to this GitHub repo:
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (settings in `wrangler.jsonc`)
+- Current address: https://tucs-kitchen.tucskitchen.workers.dev
 
-From then on, every push to `main` rebuilds and publishes the site automatically.
+Every push to `main` rebuilds and publishes the site automatically.
 
-## 3. Connect the domain (bought on Namecheap)
+## 3. Form delivery (Web3Forms → tucskitchen@gmail.com)
 
-Recommended: let Cloudflare handle DNS.
+The inquiry form sends through [Web3Forms](https://web3forms.com) (free: 250 submissions a month), logged in as tucskitchen@gmail.com.
+- The access key goes in `WEB3FORMS_KEY` in `src/config.ts`. It's meant to be public, so it's fine in the code.
+- Emails arrive as "New inquiry – Tuc's Kitchen website" (or the French version). Hitting Reply answers the client directly.
+- Check spam the first time and mark it "Not spam".
 
-1. In Cloudflare, **Add a domain** (free plan) and enter the domain. Cloudflare shows you two nameservers.
-2. In Namecheap, under **Domain List → Manage → Nameservers**, choose **Custom DNS** and paste Cloudflare's two nameservers. Changes can take a few hours.
-3. In your Pages project, open **Custom domains**, add the domain (and `www`), and Cloudflare sets up HTTPS automatically.
-4. Put the final address in `astro.config.mjs` (`site: 'https://your-domain'`) so search engines get the right English/French links.
+Until the key is set, the form shows the thank-you message but nothing is sent.
 
-The domain stays registered (and renewed) at Namecheap. Tip: make sure it's in an account Maya controls or can take over.
+## 4. Launch checklist: when the real domain is ready (Namecheap)
 
-## 4. Make the form deliver to tucskitchen@gmail.com
-
-1. Sign up at [formspree.io](https://formspree.io) with **tucskitchen@gmail.com** and confirm the email.
-2. Create a new form. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`).
-3. Paste it into `FORM_ENDPOINT` in `src/config.ts`, commit and push.
-4. Send a test inquiry from the live site. The first one may ask you to confirm in Formspree.
-
-Until the endpoint is set, the form shows the thank-you message but nothing is sent. Check Formspree's free-plan limits to make sure they fit Maya's volume of inquiries.
+- [ ] **Move DNS to Cloudflare:** in Cloudflare, **Add a domain** (free plan) and enter the domain. Cloudflare shows two nameservers.
+- [ ] **Namecheap:** go to **Domain List → Manage → Nameservers** and choose **Custom DNS**. Paste Cloudflare's two nameservers. This can take a few hours.
+- [ ] **Attach the domain to the site:** in Cloudflare, open **Workers & Pages → tucs-kitchen → Settings → Domains & Routes → Add → Custom domain**. Add the domain, then `www` too. HTTPS is set up automatically.
+- [ ] **Site address in the code:** in `astro.config.mjs`, change `site:` from the workers.dev address to `https://your-domain`, then commit and push. This fixes the link-preview image and the English/French links for Google.
+- [ ] **Web3Forms:** in the Web3Forms dashboard, open the "Tuc's Kitchen - Contact Form" settings and change **Website URL** to the new domain. The access key stays the same, so nothing changes in the code.
+- [ ] **Test the form** from the new domain and confirm the email arrives at tucskitchen@gmail.com.
+- [ ] **Link preview:** paste the new URL into the Facebook Sharing Debugger (developers.facebook.com/tools/debug) and click **Scrape Again**, so the beige logo shows when it's shared.
+- [ ] **Google:** add the domain in Google Search Console and request indexing of the English and French pages. Then put the new URL on Maya's Google Business Profile and in her Instagram bio.
+- [ ] **Ownership:** make sure the domain lives in an account Maya controls or can take over, with auto-renew on.
 
 ## Instagram feed (optional, currently hidden)
 
