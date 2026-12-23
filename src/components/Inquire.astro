@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import IgIcon from './IgIcon.astro';
-import { T, img, type Lang } from '../lib';
+import { T, img, type Lang, ANCHOR } from '../lib';
 import { WEB3FORMS_KEY, INSTAGRAM } from '../config';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 ---
-<section id="inquire" class="dark"><div class="wrap grid">
+<section id={ANCHOR[lang].inquire} class="dark inq"><div class="wrap grid">
   <div style="display:flex;flex-direction:column;gap:18px">
     <h2 style="font-size:clamp(54px,7vw,96px)">{t.formH}</h2>
     <p style="margin:0;font:18px/1.6 Outfit,sans-serif;color:#ddd6cf;max-width:40ch">{t.formP}</p>

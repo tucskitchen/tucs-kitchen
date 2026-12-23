@@ -40,7 +40,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-service]').forEach((a) =>
 );
 
 // Gallery filter + see more / see less
-const gallery = $('gallery'), more = $<HTMLButtonElement>('more');
+const gallery = document.querySelector<HTMLElement>('.galsec')!, more = $<HTMLButtonElement>('more');
 const items = [...document.querySelectorAll<HTMLElement>('#gal .pol')];
 const cats = [...document.querySelectorAll<HTMLButtonElement>('#cats .cat')];
 const tilt = [-1.2, 1, -0.6, 1.3];

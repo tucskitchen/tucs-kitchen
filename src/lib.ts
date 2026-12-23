@@ -15,3 +15,9 @@ export function img(name: string): ImageMetadata {
   return f.default;
 }
 export const homeHref = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
+
+// Section anchors shown in the address bar (#…): French words on the French page
+export const ANCHOR = {
+  en: { inquire: 'inquire', gallery: 'gallery' },
+  fr: { inquire: 'contact', gallery: 'galerie' },
+} as const;

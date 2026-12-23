@@ -89,7 +89,7 @@ header nav.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;pad
 .faq summary::after{content:'+';font:300 30px/1 Outfit,sans-serif}.faq details[open] summary::after{content:'−'}
 .faq .ans{overflow:hidden}
 .faq details p{margin:0 0 22px;font:17px/1.65 Outfit,sans-serif;color:var(--soft)}
-#inquire .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;padding-block:96px}
+.inq .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;padding-block:96px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:520px){form{grid-template-columns:1fr}}
 label{display:flex;flex-direction:column;gap:6px;font:500 14px Outfit,sans-serif}
@@ -114,13 +114,13 @@ input::placeholder,textarea::placeholder{color:#a89f95}
   .step{padding:22px}.step b{font-size:56px}
   .maya{grid-template-columns:1fr 1fr;gap:36px;padding-block:72px}
   .mayaPics{min-height:520px}
-  #inquire .grid{grid-template-columns:1fr;gap:32px;padding-block:72px}
+  .inq .grid{grid-template-columns:1fr;gap:32px;padding-block:72px}
 }
 @media(max-width:699px){
-  #menu,#gallery,section>.wrap[style*="padding-block"]{padding-block:56px!important}
+  #menu,.galsec,section>.wrap[style*="padding-block"]{padding-block:56px!important}
   .faq{padding-block:56px}
   .maya{padding-block:56px;gap:32px}
-  #inquire .grid{padding-block:56px;gap:28px}
+  .inq .grid{padding-block:56px;gap:28px}
   .hero{padding-block:32px 48px}
   .hero>div:last-child{max-width:440px;width:100%;margin-inline:auto}
   .tabs{margin:24px -24px 28px}
@@ -138,7 +138,7 @@ input::placeholder,textarea::placeholder{color:#a89f95}
   .mayaPics .pol img{aspect-ratio:1/1!important}
   .mayaPics .pol:nth-of-type(odd){transform:rotate(-2deg)!important}
   .mayaPics .pol:nth-of-type(even){transform:rotate(2deg)!important}
-  #inquire .btn,#form .btn{width:100%}
+  .inq .btn,#form .btn{width:100%}
   footer .wrap{flex-direction:column;align-items:flex-start!important}
 }
 @media(min-width:480px){header .brand span{display:inline}}

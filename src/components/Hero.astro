@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { T, img, type Lang } from '../lib';
+import { T, img, type Lang, ANCHOR } from '../lib';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 ---
@@ -9,7 +9,7 @@ const t = T[lang];
     <p class="fu" style="margin:0;font:600 15px Outfit,sans-serif">{t.kicker}</p>
     <h1 class="fu d1"><span>{t.h1a}</span> <em>{t.h1b}</em> <span>{t.h1c}</span></h1>
     <p class="fu d2" style="margin:0;font:500 19px/1.55 Outfit,sans-serif;max-width:40ch">{t.sub}</p>
-    <div class="fu d3"><a class="btn dark" href="#inquire">{t.cta}</a></div>
+    <div class="fu d3"><a class="btn dark" href={`#${ANCHOR[lang].inquire}`}>{t.cta}</a></div>
     <ul class="chips fu d3">
       {t.chips.map((c: string) => (
         <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f5e45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>{c}</li>

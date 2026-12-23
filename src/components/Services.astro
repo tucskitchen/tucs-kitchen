@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { T, SVS, img, type Lang } from '../lib';
+import { T, SVS, img, type Lang, ANCHOR } from '../lib';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 const tilt = [-2.5, 2, -1.2, 2.8];
@@ -34,7 +34,7 @@ const tilt = [-2.5, 2, -1.2, 2.8];
           <ul style="margin:0;padding:0">{s[lang].menu.map((m: string) => <li>{m}</li>)}</ul>
           <p style="margin:8px 0 0;font:13px Outfit,sans-serif;color:var(--mute)">{t.custom}</p>
         </div>
-        <a class="btn dark" href="#inquire" data-service={i} style="align-self:flex-start">{s[lang].ask} →</a>
+        <a class="btn dark" href={`#${ANCHOR[lang].inquire}`} data-service={i} style="align-self:flex-start">{s[lang].ask} →</a>
       </div>
     </div>
   ))}

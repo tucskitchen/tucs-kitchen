@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { T, GAL, img, type Lang } from '../lib';
+import { T, GAL, img, type Lang, ANCHOR } from '../lib';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 const count = (k: string) => (k === 'all' ? GAL.length : GAL.filter((g) => g.cat === k).length);
 ---
-<section id="gallery" class="wrap" style="padding-block:88px" data-more={t.more} data-less={t.less}>
+<section id={ANCHOR[lang].gallery} class="wrap galsec" style="padding-block:88px" data-more={t.more} data-less={t.less}>
   <div class="reveal"><p class="ey">{t.galK}</p><h2 class="h2" style="font-size:clamp(54px,7vw,100px)">{t.galH}</h2></div>
   <div class="cats" role="group" aria-label={t.galK} id="cats">
     {t.cats.map(([k, l]: [string, string]) => (
