@@ -124,7 +124,11 @@
    "req": "Please fill in every field, with a valid email address.",
    "igAlt": "Recent dish from Instagram",
    "skip": "Skip to content",
-   "pAlt": "Portrait of Maya"
+   "pAlt": "Portrait of Maya",
+   "tsK": "Client review",
+   "tsQ": "Maya has become our go-to for team events at Tervene. The food is always excellent, the service is impeccable, and she takes care of everything with great attention to detail. Every meal is a unique creation, designed to bring people together around the table. You can feel her passion and creativity in every dish. I recommend her without hesitation!",
+   "tsMark": "“",
+   "tsRole": "Co-founder & CEO at Tervene"
   },
   "fr": {
    "cta": "Jaser avec la chef",
@@ -250,7 +254,11 @@
    "req": "Veuillez remplir tous les champs, avec une adresse courriel valide.",
    "igAlt": "Plat récent sur Instagram",
    "skip": "Aller au contenu",
-   "pAlt": "Portrait de Maya"
+   "pAlt": "Portrait de Maya",
+   "tsK": "Avis client",
+   "tsQ": "Maya est devenue notre référence pour les événements d’équipe chez Tervene. La nourriture est toujours excellente, le service impeccable et elle s’occupe de tout avec une grande attention aux détails. Chaque repas est une création unique, pensée pour rassembler les gens autour d’une table. On ressent sa passion et sa créativité dans chacun de ses plats. Je la recommande sans hésitation !",
+   "tsMark": "«",
+   "tsRole": "Cofondateur et PDG chez Tervene"
   }
  },
  "SVS": [
