@@ -1,9 +1,10 @@
-// ── Form delivery ──────────────────────────────────────────────
-// 1. Create a free Formspree account with tucskitchen@gmail.com (formspree.io).
-// 2. Create a new form; Formspree gives you an endpoint like "https://formspree.io/f/abcdwxyz".
-// 3. Paste it below, commit, and push. Inquiries will then land in tucskitchen@gmail.com.
+// ── Form delivery (Web3Forms, free: 250 submissions/month) ─────
+// 1. Go to web3forms.com, enter tucskitchen@gmail.com, and click "Create Access Key".
+// 2. Web3Forms emails the key to tucskitchen@gmail.com.
+// 3. Paste it below, commit and push. Inquiries then land in tucskitchen@gmail.com.
+// The key is meant to be public (it only lets people send TO that inbox), so it's safe here.
 // While this is empty, the form shows the thank-you message but nothing is sent.
-export const FORM_ENDPOINT = '';
+export const WEB3FORMS_KEY = '';
 
 export const INSTAGRAM = 'https://instagram.com/tucs.kitchen.catering';
 export const INSTAGRAM_DM = 'https://ig.me/m/tucs.kitchen.catering';

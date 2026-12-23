@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import IgIcon from './IgIcon.astro';
 import { T, img, type Lang } from '../lib';
-import { FORM_ENDPOINT, INSTAGRAM } from '../config';
+import { WEB3FORMS_KEY, INSTAGRAM } from '../config';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 ---
@@ -12,10 +12,12 @@ const t = T[lang];
     <p style="margin:0;font:18px/1.6 Outfit,sans-serif;color:#ddd6cf;max-width:40ch">{t.formP}</p>
     <div id="thanks" hidden role="status"><p style="margin:0;font:400 26px 'DM Serif Display',serif">{t.thx}</p></div>
   </div>
-  <form id="form" action={FORM_ENDPOINT || undefined} method="POST" novalidate data-endpoint={FORM_ENDPOINT} data-req={t.req} data-err={t.err} data-sending={t.sending} data-send={t.send}>
-    <input type="hidden" name="_subject" value={lang === 'fr' ? 'Nouvelle demande – site Tuc’s Kitchen' : 'New inquiry – Tuc’s Kitchen website'}>
+  <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate data-key={WEB3FORMS_KEY} data-req={t.req} data-err={t.err} data-sending={t.sending} data-send={t.send}>
+    <input type="hidden" name="access_key" value={WEB3FORMS_KEY}>
+    <input type="hidden" name="from_name" value="Tuc’s Kitchen website">
+    <input type="hidden" name="subject" value={lang === 'fr' ? 'Nouvelle demande – site Tuc’s Kitchen' : 'New inquiry – Tuc’s Kitchen website'}>
     <input type="hidden" name="language" value={lang === 'fr' ? 'Français' : 'English'}>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label class="full"><span>{t.f0}</span><select id="fService" name="service" required>{t.opts.map((o: string) => <option>{o}</option>)}</select></label>
     <label><span>{t.f1}</span><input id="fName" name="name" autocomplete="name" placeholder={t.ph0} required></label>
     <label><span>{t.f2}</span><input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder={t.ph1} required></label>

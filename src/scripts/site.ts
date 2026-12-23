@@ -89,7 +89,7 @@ $('faqList').addEventListener('click', (e) => {
   }
 });
 
-// Inquiry form → Formspree (endpoint set in src/config.ts)
+// Inquiry form → Web3Forms → tucskitchen@gmail.com (key set in src/config.ts)
 const form = $<HTMLFormElement>('form');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -100,9 +100,14 @@ form.addEventListener('submit', async (e) => {
   if (bad) { msg.textContent = d.req!; bad.focus(); return; }
   btn.disabled = true; btn.textContent = d.sending!;
   try {
-    if (d.endpoint) {
-      const r = await fetch(d.endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      if (!r.ok) throw new Error(String(r.status));
+    if (d.key) {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.success) throw new Error(res.message || String(r.status));
     }
     $('thanks').hidden = false; form.reset();
     $('thanks').scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
