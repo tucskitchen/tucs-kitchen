@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
