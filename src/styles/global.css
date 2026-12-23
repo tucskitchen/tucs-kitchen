@@ -38,6 +38,9 @@ header nav.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;pad
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:48px;align-items:center;padding-block:56px 72px}
 .hero h1{font-size:clamp(58px,8.4vw,128px);line-height:.92;letter-spacing:-.015em}
 .hero h1 em{color:var(--red)}
+/* French headline: keep the long word “réconfortante” inside its column (≈5.66em wide) */
+.hero>div:first-child{container-type:inline-size}
+.hero h1.long{font-size:min(clamp(58px,8.4vw,128px),17cqi)}
 .chips{display:flex;flex-wrap:wrap;gap:10px 24px;padding:0;margin:0;list-style:none}
 .chips li{display:inline-flex;align-items:center;gap:8px;font:600 15px Outfit,sans-serif}
 .sticker{position:absolute;left:-6px;top:-8px;width:124px;height:124px;border-radius:50%;background:var(--sage2);display:flex;align-items:center;justify-content:center;text-align:center;font:400 21px/1.05 'DM Serif Display',serif;transform:rotate(-12deg);border:3px solid var(--ink)}
@@ -108,6 +111,7 @@ input::placeholder,textarea::placeholder{color:#a89f95}
 @media(min-width:700px) and (max-width:1023px){
   .hero{grid-template-columns:1.1fr .9fr;align-items:center}
   .hero h1{font-size:clamp(54px,8vw,84px)}
+  .hero h1.long{font-size:min(clamp(54px,8vw,84px),17cqi)}
   .svc{grid-template-columns:1fr 1fr;gap:32px;align-items:start}
   .svcPics{gap:18px}
   .tables,.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}

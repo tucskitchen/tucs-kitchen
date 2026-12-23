@@ -7,7 +7,7 @@ const t = T[lang];
 <section id="top"><div class="wrap hero">
   <div style="display:flex;flex-direction:column;gap:22px">
     <p class="fu" style="margin:0;font:600 15px Outfit,sans-serif">{t.kicker}</p>
-    <h1 class="fu d1"><span>{t.h1a}</span> <em>{t.h1b}</em> <span>{t.h1c}</span></h1>
+    <h1 class:list={["fu d1", { long: lang === 'fr' }]}><span>{t.h1a}</span> <em>{t.h1b}</em> <span>{t.h1c}</span></h1>
     <p class="fu d2" style="margin:0;font:500 19px/1.55 Outfit,sans-serif;max-width:40ch">{t.sub}</p>
     <div class="fu d3"><a class="btn dark" href={`#${ANCHOR[lang].inquire}`}>{t.cta}</a></div>
     <ul class="chips fu d3">
