@@ -120,3 +120,6 @@ const io = 'IntersectionObserver' in window
   ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io!.unobserve(x.target); } }), { threshold: 0.12 })
   : null;
 document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+// Footer copyright year stays current without a rebuild
+document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
