@@ -14,7 +14,7 @@ const count = (k: string) => (k === 'all' ? GAL.length : GAL.filter((g) => g.cat
   </div>
   <div class="gal" id="gal">
     {GAL.map((g, i) => (
-      <figure class="pol" data-cat={g.cat} hidden={i >= 8}>
+      <figure class="pol" data-cat={g.cat} hidden={i >= 8} tabindex="0" role="button" aria-label={`${t.lbOpen}: ${g[lang]}`}>
         <Image src={img(g.src)} alt={g[lang]} widths={[400, 700, 1100]} quality={85} sizes="(max-width: 699px) 46vw, (max-width: 1023px) 23vw, 300px" />
         <figcaption>{g[lang]}</figcaption>
       </figure>
@@ -22,3 +22,12 @@ const count = (k: string) => (k === 'all' ? GAL.length : GAL.filter((g) => g.cat
   </div>
   <div style="display:flex;justify-content:center;margin-top:36px"><button class="btn dark" id="more">{t.more}</button></div>
 </section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbCap" hidden>
+  <figure class="lb-fig">
+    <button class="lb-x" id="lbX" type="button" aria-label={t.lbClose}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <img id="lbImg" alt="" decoding="async" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>

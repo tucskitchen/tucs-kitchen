@@ -123,3 +123,51 @@ document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.c
 
 // Footer copyright year stays current without a rebuild
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+
+// Gallery lightbox: click a photo to view it large; close with ×, Esc or a click outside
+{
+  const lb = $('lb'), lbImg = $<HTMLImageElement>('lbImg'), lbCap = $('lbCap'), lbX = $<HTMLButtonElement>('lbX');
+  let opener: HTMLElement | null = null;
+  const largest = (img: HTMLImageElement) => {
+    const c = (img.srcset || '').split(',').map((s) => s.trim().split(/\s+/)).filter((p) => p[0]);
+    c.sort((a, b) => parseInt(b[1] || '0') - parseInt(a[1] || '0'));
+    return c[0]?.[0] || img.currentSrc || img.src;
+  };
+  const open = (fig: HTMLElement) => {
+    const img = fig.querySelector('img')!;
+    opener = fig;
+    lbImg.src = img.currentSrc || img.src; // show instantly, then swap in the sharpest size
+    const big = largest(img);
+    if (big && big !== lbImg.src) { const pre = new Image(); pre.onload = () => { if (opener === fig) lbImg.src = big; }; pre.src = big; }
+    lbImg.alt = img.alt;
+    lbCap.textContent = fig.querySelector('figcaption')?.textContent || '';
+    const sb = innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = 'hidden';
+    if (sb) document.body.style.paddingRight = sb + 'px';
+    lb.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('open')));
+    lbX.focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (lb.hidden || !lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    const done = () => {
+      lb.hidden = true; lbImg.removeAttribute('src');
+      document.documentElement.style.overflow = ''; document.body.style.paddingRight = '';
+      opener?.focus({ preventScroll: true }); opener = null;
+    };
+    if (reduced) done(); else setTimeout(done, 420);
+  };
+  $('gal').addEventListener('click', (e) => { const f = (e.target as HTMLElement).closest<HTMLElement>('.pol'); if (f) open(f); });
+  $('gal').addEventListener('keydown', (e) => {
+    const f = (e.target as HTMLElement).closest<HTMLElement>('.pol');
+    if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(f); }
+  });
+  lbX.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.lb-fig img, .lb-fig figcaption')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { e.preventDefault(); lbX.focus(); } // keep focus inside while open
+  });
+}
