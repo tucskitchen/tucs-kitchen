@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import IgIcon from './IgIcon.astro';
-import { T, img, type Lang, ANCHOR } from '../lib';
-import { WEB3FORMS_KEY, INSTAGRAM } from '../config';
+import Footer from './Footer.astro';
+import { T, type Lang, ANCHOR } from '../lib';
+import { WEB3FORMS_KEY } from '../config';
 const { lang } = Astro.props as { lang: Lang };
 const t = T[lang];
 ---
@@ -26,11 +25,8 @@ const t = T[lang];
     <label class="full"><span>{t.f5}</span><textarea id="fDetails" name="details" rows="4" placeholder={t.ph2} required></textarea></label>
     <p id="formMsg" class="full" role="alert" style="margin:0;color:var(--peach);min-height:1em"></p>
     <div class="full"><button class="btn peach" type="submit" id="send" style="border-color:var(--peach)">{t.send}</button></div>
+    <p class="full formPriv">{t.formPriv} <a href={lang === 'fr' ? '/fr/confidentialite/' : '/privacy/'}>{t.privacy}</a></p>
   </form>
 </div>
-<footer style="border-top:1px solid var(--line)"><div class="wrap" style="padding-block:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px">
-  <div style="display:flex;align-items:center;gap:12px"><Image src={img('logo.png')} alt="" width={88} height={88} style="width:44px;height:44px;border-radius:50%;background:#fff" /><span style="font:400 20px 'DM Serif Display',serif">Tuc’s Kitchen</span></div>
-  <a href={INSTAGRAM} target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--peach);font-weight:600;text-decoration:none;min-height:44px"><IgIcon /><span>{t.follow}</span></a>
-  <p style="flex-basis:100%;margin:0;font:500 14px/1.5 Outfit,sans-serif;opacity:.7">© <span data-year>{new Date().getFullYear()}</span> Tuc’s Kitchen. {t.rights}</p>
-</div></footer>
+<Footer lang={lang} />
 </section>

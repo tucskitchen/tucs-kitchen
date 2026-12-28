@@ -1,21 +1,6 @@
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Remember the visitor's language choice (the EN/FR links are real pages: / and /fr/)
-document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) =>
-  a.addEventListener('click', () => { try { localStorage.setItem('tk-lang', a.dataset.lang || 'en'); } catch {} })
-);
-
-// Mobile menu
-const menuBtn = $('menuBtn'), links = $('links');
-menuBtn.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-links.addEventListener('click', (e) => {
-  if ((e.target as HTMLElement).tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-});
-
 // Service tabs
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('#tabs .tab')];
 const panels = tabs.map((t) => $(t.getAttribute('aria-controls')!));
@@ -115,14 +100,6 @@ form.addEventListener('submit', async (e) => {
   btn.disabled = false; btn.textContent = d.send!;
 });
 
-// Fade-in on scroll
-const io = 'IntersectionObserver' in window
-  ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io!.unobserve(x.target); } }), { threshold: 0.12 })
-  : null;
-document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
-
-// Footer copyright year stays current without a rebuild
-document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
 // Gallery lightbox: click a photo to view it large; close with ×, Esc or a click outside
 {

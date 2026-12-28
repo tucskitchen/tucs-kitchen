@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { homeHref, type Lang } from '../lib';
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const alt = { en: '/privacy/', fr: '/fr/confidentialite/' };
+const mail = 'tucskitchen@gmail.com';
+---
+<Base lang={lang} page="privacy">
+  <Header lang={lang} base={homeHref(lang)} alt={alt} />
+  <main id="main">
+    <section class="pp-hero"><div class="in">
+      <p class="pp-k">{fr ? 'Les petits caractères' : 'The fine print'}</p>
+      {fr ? <h1>Politique de <em>confidentialité</em></h1> : <h1>Privacy <em>policy</em></h1>}
+      <p class="pp-lead">{fr
+        ? 'Ce que nous recueillons quand vous visitez le site ou envoyez une demande, pourquoi, et les choix qui s’offrent à vous. En langage clair, sans surprises.'
+        : 'What we collect when you visit or send an inquiry, why we collect it, and the choices you have. Plain language, no surprises.'}</p>
+      <p class="pp-date">{fr ? 'Dernière mise à jour : 27 décembre 2026' : 'Last updated: December 27, 2026'}</p>
+    </div></section>
+
+    <div class="pp">
+      <nav class="pp-toc" aria-label={fr ? 'Sur cette page' : 'On this page'}>
+        <p>{fr ? 'Sur cette page' : 'On this page'}</p>
+        {fr ? (
+          <ol><li><a href="#qui">Qui nous sommes</a></li><li><a href="#collecte">Ce que nous recueillons</a></li><li><a href="#pourquoi">Pourquoi nous les utilisons</a></li><li><a href="#partage">Avec qui nous les partageons</a></li><li><a href="#conservation">Combien de temps nous les gardons</a></li><li><a href="#temoins">Témoins (cookies)</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#modifications">Modifications</a></li></ol>
+        ) : (
+          <ol><li><a href="#who">Who we are</a></li><li><a href="#collect">What we collect</a></li><li><a href="#why">Why we use it</a></li><li><a href="#share">Who we share it with</a></li><li><a href="#keep">How long we keep it</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#rights">Your rights</a></li><li><a href="#changes">Changes</a></li></ol>
+        )}
+      </nav>
+
+      {fr ? (
+      <div class="pp-body">
+        <section id="qui">
+          <h2>1. Qui nous sommes</h2>
+          <p>Tuc’s Kitchen est l’entreprise de traiteur et de chef à domicile de Maya, à Montréal (Québec). Cette politique s’applique à tucskitchen.com et aux demandes que vous y envoyez.</p>
+          <div class="pp-box"><p><strong>Responsable de la protection des renseignements personnels :</strong> Maya, propriétaire · <a href={`mailto:${mail}`}>{mail}</a></p></div>
+        </section>
+        <section id="collecte">
+          <h2>2. Ce que nous recueillons</h2>
+          <ul>
+            <li><strong>Quand vous envoyez une demande :</strong> votre nom, votre adresse courriel, la date de l’événement, le nombre approximatif d’invités, le type d’événement et votre message.</li>
+            <li><strong>Seulement si vous acceptez les témoins :</strong> la façon dont vous utilisez le site (statistiques) et si vous arrivez d’une de nos publicités (marketing). Voir <a href="#temoins">Témoins</a>.</li>
+            <li>Nous ne recueillons aucune information de paiement sur ce site et nous ne vendons jamais vos renseignements.</li>
+          </ul>
+        </section>
+        <section id="pourquoi">
+          <h2>3. Pourquoi nous les utilisons</h2>
+          <ul>
+            <li>Pour répondre à votre demande, planifier votre menu et vous envoyer une soumission.</li>
+            <li>Pour voir quelles pages sont utiles et améliorer le site (statistiques, si vous acceptez).</li>
+            <li>Pour mesurer nos publicités sur Google, Facebook et Instagram (marketing, si vous acceptez).</li>
+          </ul>
+        </section>
+        <section id="partage">
+          <h2>4. Avec qui nous les partageons</h2>
+          <p>Seulement avec les services qui nous aident à faire fonctionner le site :</p>
+          <ul>
+            <li><strong>Web3Forms</strong> : achemine votre demande à notre boîte courriel</li>
+            <li><strong>Google</strong> (Gmail, Tag Manager, Analytics) : courriel et statistiques du site</li>
+            <li><strong>Meta</strong> (Facebook, Instagram) : mesure des publicités, seulement si vous acceptez les témoins marketing</li>
+            <li><strong>Cloudflare</strong> : héberge le site</li>
+          </ul>
+          <p style="margin-top:14px">Certains de ces services conservent des renseignements à l’extérieur du Québec, notamment aux États-Unis. Nous choisissons des fournisseurs qui les protègent conformément à la loi québécoise sur la protection des renseignements personnels.</p>
+        </section>
+        <section id="conservation">
+          <h2>5. Combien de temps nous les gardons</h2>
+          <ul>
+            <li><strong>Demandes :</strong> jusqu’à 3 ans après notre dernier échange, puis supprimées.</li>
+            <li><strong>Données statistiques :</strong> 14 mois, puis supprimées automatiquement.</li>
+          </ul>
+        </section>
+        <section id="temoins">
+          <h2>6. Témoins (cookies)</h2>
+          <p>Seuls les témoins essentiels sont actifs par défaut. Les témoins statistiques et marketing restent désactivés jusqu’à ce que vous les acceptiez, et vous pouvez modifier vos choix en tout temps avec le lien <button type="button" class="ck-inline" data-cookie-settings>Paramètres des témoins</button> au bas de chaque page.</p>
+          <div class="ckt-wrap">
+            <table class="ckt">
+              <thead><tr><th scope="col" style="width:20%">Type</th><th scope="col" style="width:38%">À quoi il sert</th><th scope="col" style="width:22%">Utilisé par</th><th scope="col" style="width:20%">Par défaut</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Essentiels</th><td>Mémorise vos choix de témoins</td><td>Tuc’s Kitchen</td><td><span class="on">Toujours actifs</span></td></tr>
+                <tr><th scope="row">Statistiques</th><td>Compte les visites et montre quelles pages sont utiles</td><td>Google Analytics</td><td><span class="off">Désactivés jusqu’à votre accord</span></td></tr>
+                <tr><th scope="row">Marketing</th><td>Mesure nos publicités</td><td>Google Ads, Meta</td><td><span class="off">Désactivés jusqu’à votre accord</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="droits">
+          <h2>7. Vos droits</h2>
+          <p>En vertu de la loi québécoise, vous pouvez nous demander de :</p>
+          <ul>
+            <li>consulter les renseignements que nous avons sur vous, ou en obtenir une copie</li>
+            <li>les corriger, ou les supprimer</li>
+            <li>retirer votre consentement, y compris pour les témoins</li>
+            <li>cesser de les communiquer, ou les désindexer</li>
+          </ul>
+          <p style="margin-top:14px">Écrivez à <a href={`mailto:${mail}`}>{mail}</a> et nous vous répondrons dans un délai de 30 jours. Si vous n’êtes pas satisfait, vous pouvez porter plainte auprès de la <a href="https://www.cai.gouv.qc.ca/" target="_blank" rel="noopener">Commission d’accès à l’information du Québec</a>.</p>
+        </section>
+        <section id="modifications">
+          <h2>8. Modifications</h2>
+          <p>Si nous modifions cette politique, nous publierons la nouvelle version ici avec une nouvelle date.</p>
+        </section>
+        <div class="pp-cta">
+          <div><p class="big">Des questions sur vos renseignements?</p><p>Maya y répond elle-même.</p></div>
+          <a class="btn peach" href={`mailto:${mail}`} style="border-color:var(--peach)">Écrire à {mail}</a>
+        </div>
+      </div>
+      ) : (
+      <div class="pp-body">
+        <section id="who">
+          <h2>1. Who we are</h2>
+          <p>Tuc’s Kitchen is the catering and private chef business of Maya, based in Montréal, Québec. This policy covers tucskitchen.com and the inquiries you send through it.</p>
+          <div class="pp-box"><p><strong>Person in charge of personal information:</strong> Maya, owner · <a href={`mailto:${mail}`}>{mail}</a></p></div>
+        </section>
+        <section id="collect">
+          <h2>2. What we collect</h2>
+          <ul>
+            <li><strong>When you send an inquiry:</strong> your name, email address, event date, approximate number of guests, type of event and your message.</li>
+            <li><strong>Only if you accept cookies:</strong> how you use the site (analytics) and whether you came from one of our ads (marketing). See <a href="#cookies">Cookies</a>.</li>
+            <li>We don’t collect payment information on this site, and we never sell your information.</li>
+          </ul>
+        </section>
+        <section id="why">
+          <h2>3. Why we use it</h2>
+          <ul>
+            <li>To answer your inquiry, plan your menu and send you a quote.</li>
+            <li>To see which pages are useful and improve the site (analytics, if you accept).</li>
+            <li>To measure our ads on Google, Facebook and Instagram (marketing, if you accept).</li>
+          </ul>
+        </section>
+        <section id="share">
+          <h2>4. Who we share it with</h2>
+          <p>Only the services that help us run the site:</p>
+          <ul>
+            <li><strong>Web3Forms</strong>: delivers your inquiry to our inbox</li>
+            <li><strong>Google</strong> (Gmail, Tag Manager, Analytics): email and site statistics</li>
+            <li><strong>Meta</strong> (Facebook, Instagram): ad measurement, only if you accept marketing cookies</li>
+            <li><strong>Cloudflare</strong>: hosts the website</li>
+          </ul>
+          <p style="margin-top:14px">Some of these services store information outside Québec, including in the United States. We use providers that protect it in line with Québec’s privacy law.</p>
+        </section>
+        <section id="keep">
+          <h2>5. How long we keep it</h2>
+          <ul>
+            <li><strong>Inquiries:</strong> up to 3 years after our last exchange, then deleted.</li>
+            <li><strong>Analytics data:</strong> 14 months, then deleted automatically.</li>
+          </ul>
+        </section>
+        <section id="cookies">
+          <h2>6. Cookies</h2>
+          <p>Only essential cookies are on by default. Analytics and marketing stay off until you accept them, and you can change your choices anytime with <button type="button" class="ck-inline" data-cookie-settings>Cookie settings</button> at the bottom of every page.</p>
+          <div class="ckt-wrap">
+            <table class="ckt">
+              <thead><tr><th scope="col" style="width:20%">Type</th><th scope="col" style="width:38%">What it does</th><th scope="col" style="width:22%">Used by</th><th scope="col" style="width:20%">Default</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Essential</th><td>Remembers your cookie choices</td><td>Tuc’s Kitchen</td><td><span class="on">Always on</span></td></tr>
+                <tr><th scope="row">Analytics</th><td>Counts visits and shows which pages are useful</td><td>Google Analytics</td><td><span class="off">Off until you accept</span></td></tr>
+                <tr><th scope="row">Marketing</th><td>Measures our ads</td><td>Google Ads, Meta</td><td><span class="off">Off until you accept</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="rights">
+          <h2>7. Your rights</h2>
+          <p>Under Québec law, you can ask us to:</p>
+          <ul>
+            <li>see the information we have about you, or get a copy of it</li>
+            <li>correct it, or delete it</li>
+            <li>withdraw your consent, including for cookies</li>
+            <li>stop sharing it, or de-index it</li>
+          </ul>
+          <p style="margin-top:14px">Email <a href={`mailto:${mail}`}>{mail}</a> and we’ll answer within 30 days. If you’re not satisfied, you can file a complaint with the <a href="https://www.cai.gouv.qc.ca/" target="_blank" rel="noopener">Commission d’accès à l’information du Québec</a>.</p>
+        </section>
+        <section id="changes">
+          <h2>8. Changes</h2>
+          <p>If we update this policy, we’ll post the new version here with a new date.</p>
+        </section>
+        <div class="pp-cta">
+          <div><p class="big">Questions about your information?</p><p>Maya answers these herself.</p></div>
+          <a class="btn peach" href={`mailto:${mail}`} style="border-color:var(--peach)">Email {mail}</a>
+        </div>
+      </div>
+      )}
+    </div>
+  </main>
+  <div class="dark"><Footer lang={lang} /></div>
+</Base>
