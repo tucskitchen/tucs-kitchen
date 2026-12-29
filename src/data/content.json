@@ -543,12 +543,6 @@
    "fr": "Filet de porc"
   },
   {
-   "src": "p26.jpg",
-   "cat": "main",
-   "en": "Beef stew",
-   "fr": "Ragoût de bœuf"
-  },
-  {
    "src": "p95.jpg",
    "cat": "main",
    "en": "Scallops on risotto",
@@ -679,6 +673,12 @@
    "cat": "start",
    "en": "Kale and roasted broccoli",
    "fr": "Chou frisé et brocoli rôti"
+  },
+  {
+   "src": "p90.jpg",
+   "cat": "main",
+   "en": "Beef stew on mash",
+   "fr": "Ragoût de bœuf sur purée"
   },
   {
    "src": "p91.jpg",
