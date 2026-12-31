@@ -257,8 +257,8 @@ html[lang=fr] .tqm{padding-top:2px;font-size:46px}
 @media(prefers-reduced-motion:reduce){.ck,.ckp,.ckp-box,.sw,.sw::after{transition:none}}
 
 /* Footer legal links */
-.foot-legal{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:600}
-.foot-legal a,.foot-legal button{color:var(--peach);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;font-size:16px;font-weight:600;line-height:1.2}
+.foot-legal a,.foot-legal button{display:inline-flex;align-items:center;min-height:44px;margin:0;color:var(--peach);background:none;border:0;padding:0;font:inherit;line-height:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;vertical-align:middle}
 .foot-legal a:hover,.foot-legal button:hover{color:var(--bg)}
 .formPriv{margin:0;font-size:14px;opacity:.8}
 .formPriv a{color:var(--peach);font-weight:600}
