@@ -1,13 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import { T, img, type Lang, ANCHOR } from '../lib';
+import { INSTAGRAM } from '../config';
 const { lang, base = '', alt = { en: '/', fr: '/fr/' } } = Astro.props as { lang: Lang; base?: string; alt?: { en: string; fr: string } };
 const t = T[lang];
+const items = [[`${base}#menu`, t.nav0], [`${base}#maya`, t.nav1], [`${base}#${ANCHOR[lang].gallery}`, t.nav2], [`${base}#faq`, t.nav3], [`${base}#${ANCHOR[lang].inquire}`, t.nav4]];
 ---
 <header><nav class="wrap" aria-label="Main">
   <a class="brand" href={base || '#top'}><Image src={img('logo.png')} alt="Tuc’s Kitchen logo" width={112} height={112} loading="eager" /><span>Tuc’s Kitchen</span></a>
-  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label={t.menuLabel}>
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label={t.menuLabel}>
+    <svg class="mi-open" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="mi-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <div class="links" id="links">
     <a href={`${base}#menu`}>{t.nav0}</a><a href={`${base}#maya`}>{t.nav1}</a><a href={`${base}#${ANCHOR[lang].gallery}`}>{t.nav2}</a><a href={`${base}#faq`}>{t.nav3}</a><a href={`${base}#${ANCHOR[lang].inquire}`}>{t.nav4}</a>
@@ -18,3 +21,20 @@ const t = T[lang];
   </div>
   <a class="btn peach cta" href={`${base}#${ANCHOR[lang].inquire}`} style="min-height:46px">{t.cta}</a>
 </nav></header>
+  <div class="mnav" id="mnav" hidden>
+  <div class="mnav-top">
+    <p class="mnav-k">Menu</p>
+    <div class="mlang" role="group" aria-label={t.langLabel}>
+      <a href={alt.en} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined} data-lang="en">EN</a>
+      <a href={alt.fr} hreflang="fr" lang="fr" aria-label="Français" aria-current={lang === 'fr' ? 'page' : undefined} data-lang="fr">FR</a>
+    </div>
+  </div>
+  <ul class="mnav-links">
+    {items.map(([href, label], i) => <li><a href={href}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{label}</a></li>)}
+  </ul>
+  <div class="mnav-foot">
+    <a class="btn dark" href={`${base}#${ANCHOR[lang].inquire}`}>{t.cta}</a>
+    <a class="mnav-ig" href={INSTAGRAM} target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@tucs.kitchen.catering</a>
+  </div>
+</div>
+

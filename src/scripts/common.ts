@@ -2,20 +2,33 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Remember the visitor's language choice (the EN/FR links are real pages: / and /fr/)
-document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) =>
+document.querySelectorAll<HTMLAnchorElement>('.lang a, .mlang a').forEach((a) =>
   a.addEventListener('click', () => { try { localStorage.setItem('tk-lang', a.dataset.lang || 'en'); } catch {} })
 );
 
-// Mobile menu
-const menuBtn = $('menuBtn'), links = $('links');
-menuBtn.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-links.addEventListener('click', (e) => {
-  if ((e.target as HTMLElement).tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-});
-
+// Mobile menu (≤860px): full-screen panel with numbered links and the EN/FR switch
+{
+  const btn = $<HTMLButtonElement>('menuBtn'), nav = $('mnav'), header = document.querySelector('header')!;
+  let open = false;
+  const set = (v: boolean) => {
+    if (v === open) return;
+    open = v;
+    btn.setAttribute('aria-expanded', String(v));
+    document.body.classList.toggle('menu-open', v);
+    if (v) {
+      nav.style.setProperty('--mtop', header.getBoundingClientRect().bottom + 'px');
+      nav.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.add('show')));
+    } else {
+      nav.classList.remove('show');
+      setTimeout(() => { if (!open) nav.hidden = true; }, reduced ? 0 : 320);
+    }
+  };
+  btn.addEventListener('click', () => set(!open));
+  nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+}
 
 // Fade-in on scroll
 const io = 'IntersectionObserver' in window
